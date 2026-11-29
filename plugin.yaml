@@ -1,0 +1,34 @@
+manifest_version: 2
+api_version: 1
+name: expressions
+version: "1.0.0"
+license: MIT
+description: "Save, organize, search, and send personal photos, memes, reaction GIFs, and voice/audio clips in Hermes messaging gateways"
+author: "Hermes Agent Community"
+provides_tools:
+  - expression_save
+  - expression_search
+  - expression_list
+  - expression_update
+  - expression_delete
+  - expression_sync
+config_schema:
+  media_dir:
+    type: string
+    description: "Custom media directory override (default: plugin_data_dir/expressions/files)"
+    required: false
+  auto_sync_on_search:
+    type: boolean
+    description: "Automatically sync folder drops before search/list operations"
+    default: true
+    required: false
+  default_search_limit:
+    type: integer
+    description: "Default number of results to return from search/list"
+    default: 5
+    required: false
+  convert_voice_with_ffmpeg:
+    type: boolean
+    description: "Convert audio files to Ogg/Opus for Telegram voice bubbles when saving with media_type=voice (requires ffmpeg on PATH)"
+    default: true
+    required: false
