@@ -10,7 +10,7 @@ from storage import ExpressionStorage
 
 
 def _get_storage(ctx) -> ExpressionStorage:
-    """Get or create ExpressionStorage from context."""
+    """Get or create ExpressionStorage from context attribute."""
     if not hasattr(ctx, "_expressions_storage"):
         plugin_db = ctx.get_config("plugins.plugin_storage.plugin_db")
         plugin_data_dir = ctx.get_config("plugins.plugin_storage.plugin_data_dir")

@@ -161,7 +161,20 @@ In-session management via `/expressions`:
 
 ## Configuration
 
-Key config options (in Hermes config for `plugins.expressions`):
+Managed via `hermes plugins config expressions` CLI — do not edit `config.yaml` directly.
+
+```bash
+# View current settings
+hermes plugins config expressions
+
+# Set a value (persisted under plugins.entries.expressions.settings)
+hermes plugins config expressions media_dir "/sdcard/Expressions"
+hermes plugins config expressions convert_voice_with_ffmpeg true
+hermes plugins config expressions auto_sync_on_search true
+hermes plugins config expressions default_search_limit 5
+```
+
+Key config options:
 - `media_dir`: Custom media directory (default: plugin_data_dir/expressions/files)
 - `auto_sync_on_search`: Auto-sync before search/list (default: true)
 - `default_search_limit`: Default result limit (default: 5)

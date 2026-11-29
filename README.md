@@ -16,38 +16,61 @@ Save, organize, search, and send personal photos, memes, reaction GIFs, and voic
 
 ### Via Hermes CLI (recommended)
 
-Ask Hermes in Telegram to install from GitHub:
+```bash
+# Primary: install from GitHub repo
+hermes plugins install KaranKaliRoot/Expression
+hermes plugins enable expressions
 
+# After enabling, the /expressions slash command works immediately.
+# The six tools (expression_save, expression_search, etc.) activate on the next session:
+# run `/new` in chat, or restart the gateway: `hermes gateway restart`
 ```
-/hermes plugins install https://github.com/yourusername/hermes-expressions
-/hermes plugins enable expressions
-```
 
-Then start a new session with `/new` or restart Hermes to activate the new tools.
-
-### Manual
-
-Clone into your Hermes plugins directory:
+### Manual fallback
 
 ```bash
-git clone https://github.com/yourusername/hermes-expressions \
-  ~/.config/hermes/plugins/expressions
+# Clone into Hermes plugins directory
+git clone https://github.com/KaranKaliRoot/Expression \
+  ~/.hermes/plugins/expressions
+
+# Then enable
+hermes plugins enable expressions
 ```
 
-Then enable in Hermes config or via `/hermes plugins enable expressions`.
+### Validate
+
+```bash
+# Before install (from repo root)
+hermes plugins doctor . --ci
+hermes plugins validate .
+
+# After install
+hermes plugins doctor expressions
+hermes plugins validate expressions
+```
 
 ## Configuration
 
-Add to your Hermes config (`config.yaml` or `config.json`):
+Settings are declared in `plugin.yaml`'s `config_schema` and managed via Hermes's plugin config CLI — **do not edit `config.yaml` directly**.
 
-```yaml
-plugins:
-  expressions:
-    media_dir: "/path/to/custom/media"          # Optional override
-    auto_sync_on_search: true                   # Default: true
-    default_search_limit: 5                     # Default: 5
-    convert_voice_with_ffmpeg: true             # Default: true
+```bash
+# View current settings
+hermes plugins config expressions
+
+# Set a value (persisted under plugins.entries.expressions.settings)
+hermes plugins config expressions media_dir "/sdcard/Expressions"
+hermes plugins config expressions convert_voice_with_ffmpeg true
+hermes plugins config expressions auto_sync_on_search true
+hermes plugins config expressions default_search_limit 5
 ```
+
+Available settings (matching `config_schema`):
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `media_dir` | string | `plugin_data_dir/expressions/files` | Custom media directory |
+| `auto_sync_on_search` | bool | `true` | Auto-sync folder drops before search/list |
+| `default_search_limit` | int | `5` | Default results per search |
+| `convert_voice_with_ffmpeg` | bool | `true` | Convert audio to Ogg/Opus for voice bubbles (requires ffmpeg) |
 
 ### Voice Bubble Setup (Optional)
 
@@ -61,6 +84,13 @@ For Telegram native voice bubbles (round bubbles), install **ffmpeg**:
 With ffmpeg on PATH, saving audio files (MP3, WAV, M4A, etc.) with `deliver_as_voice: true` will auto-convert to mono Ogg/Opus.
 
 **Without ffmpeg**: Files are kept as-is, `deliver_as_voice` is set to `false`, and a note is included in the save result.
+
+### Gateway & Session Activation
+
+- Hermes runs via `hermes gateway` / `hermes gateway restart` (not `hermes start`).
+- After `hermes plugins enable expressions`:
+  - The `/expressions` slash command works **immediately** in the current chat.
+  - The six tools (`expression_save`, `expression_search`, `expression_list`, `expression_update`, `expression_delete`, `expression_sync`) activate on the **next session** — run `/new` in chat, or `hermes gateway restart`.
 
 ### Pairing with `text_to_speech`
 
@@ -173,14 +203,19 @@ Subfolder name becomes the `category`. Filename stem becomes initial `tags`. Run
 ### Run Tests
 
 ```bash
-cd hermes-expressions
+cd Expression
 python -m pytest tests/ -v
 ```
 
 ### Validate Plugin
 
 ```bash
-hermes plugins doctor
+# From repo root
+hermes plugins doctor . --ci
+hermes plugins validate .
+
+# After install
+hermes plugins doctor expressions
 hermes plugins validate expressions
 ```
 
